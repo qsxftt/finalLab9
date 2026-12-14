@@ -1,7 +1,5 @@
 package figures;
 
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
 import figures.exception.EmptyHistoryException;
 import figures.exception.InvalidFigureDimensionException;
 import figures.exception.StorageException;
@@ -9,8 +7,9 @@ import figures.model.CalculationResult;
 import figures.model.Circle;
 import figures.model.FigureType;
 import figures.service.FigureService;
-import figures.storage.HistoryStorage;
 import figures.storage.JsonHistoryStorage;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -28,12 +27,11 @@ class FigureServiceTest {
     @Test
     void historyPersistsAcrossRestarts() throws StorageException, EmptyHistoryException {
         Path historyFile = tempDir.resolve("history.json");
-        HistoryStorage storage = new JsonHistoryStorage(historyFile);
 
-        FigureService firstSession = new FigureService(storage);
-        firstSession.createAndSaveFigure(FigureType.TRIANGLE, "Красный", 3, 4);
-        firstSession.createAndSaveFigure(FigureType.RECTANGLE, "Синий", 5, 4);
-        firstSession.createAndSaveFigure(FigureType.CIRCLE, "Зеленый", 2);
+        FigureService firstSession = new FigureService(new JsonHistoryStorage(historyFile));
+        firstSession.addTriangle("Красный", 3, 4);
+        firstSession.addRectangle("Синий", 5, 4);
+        firstSession.addCircle("Зеленый", 2);
 
         assertTrue(Files.exists(historyFile));
 
@@ -48,11 +46,16 @@ class FigureServiceTest {
     }
 
     @Test
-    void emptyHistoryThrowsCheckedException() throws StorageException {
-        HistoryStorage storage = new JsonHistoryStorage(tempDir.resolve("missing.json"));
-        FigureService service = new FigureService(storage);
+    void clearHistoryRemovesSavedRecords() throws StorageException {
+        Path historyFile = tempDir.resolve("history.json");
+        FigureService service = new FigureService(new JsonHistoryStorage(historyFile));
+        service.addCircle("Белый", 3);
 
-        assertThrows(EmptyHistoryException.class, service::getSortedHistory);
+        service.clearHistory();
+
+        FigureService afterClear = new FigureService(new JsonHistoryStorage(historyFile));
+        assertEquals(0, afterClear.getHistorySize());
+        assertThrows(EmptyHistoryException.class, afterClear::getSortedHistory);
     }
 
     @Test

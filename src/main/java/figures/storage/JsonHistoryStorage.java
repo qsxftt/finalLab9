@@ -13,7 +13,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
-public class JsonHistoryStorage implements HistoryStorage {
+public class JsonHistoryStorage {
     public static final String DEFAULT_FILE_PATH = "history.json";
 
     private final Path filePath;
@@ -32,29 +32,22 @@ public class JsonHistoryStorage implements HistoryStorage {
         this.objectMapper.enable(SerializationFeature.INDENT_OUTPUT);
     }
 
-    public Path getFilePath() {
-        return filePath;
-    }
-
-    @Override
     public List<CalculationResult> load() throws StorageException {
         if (!Files.exists(filePath)) {
             return new ArrayList<>();
         }
         try {
-            String content = Files.readString(filePath, StandardCharsets.UTF_8).trim();
-            if (content.isEmpty()) {
+            String json = Files.readString(filePath, StandardCharsets.UTF_8).trim();
+            if (json.isEmpty()) {
                 return new ArrayList<>();
             }
-            List<CalculationResult> loaded = objectMapper.readValue(content, new TypeReference<>() {
-            });
-            return new ArrayList<>(loaded);
+            return new ArrayList<>(objectMapper.readValue(json, new TypeReference<>() {
+            }));
         } catch (IOException ex) {
-            throw new StorageException("Не удалось прочитать историю из файла: " + filePath, ex);
+            throw new StorageException("Не удалось загрузить историю из файла: " + filePath, ex);
         }
     }
 
-    @Override
     public void save(List<CalculationResult> history) throws StorageException {
         try {
             Path parent = filePath.getParent();

@@ -45,11 +45,6 @@ public class Rectangle extends Figure {
     }
 
     @Override
-    public double calculateMainLine() {
-        return calculateDiagonal();
-    }
-
-    @Override
     public double calculateArea() {
         return width * height;
     }

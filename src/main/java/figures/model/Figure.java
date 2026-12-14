@@ -47,8 +47,6 @@ public abstract class Figure implements Comparable<Figure> {
         this.color = color;
     }
 
-    public abstract double calculateMainLine();
-
     public abstract double calculateArea();
 
     public String getInfo() {

@@ -1,37 +1,24 @@
 package figures.model;
 
 public enum FigureType {
-    TRIANGLE(
-            "Прямоугольный треугольник",
-            "гипотенуза",
-            "Расчёт гипотенузы",
-            "Введите первый катет: ",
-            "Введите второй катет: "
-    ),
-    RECTANGLE(
-            "Прямоугольник",
-            "диагональ",
-            "Расчёт диагонали",
-            "Введите ширину: ",
-            "Введите высоту: "
-    ),
-    CIRCLE(
-            "Круг",
-            "длина окружности",
-            "Расчёт длины окружности",
-            "Введите радиус: "
-    );
+    TRIANGLE("Прямоугольный треугольник", "гипотенуза", "Введите первый катет: ", "Введите второй катет: "),
+    RECTANGLE("Прямоугольник", "диагональ", "Введите ширину: ", "Введите высоту: "),
+    CIRCLE("Круг", "длина окружности", "Введите радиус: ");
 
     private final String title;
     private final String lineName;
-    private final String actionTitle;
-    private final String[] paramPrompts;
+    private final String firstPrompt;
+    private final String secondPrompt;
 
-    FigureType(String title, String lineName, String actionTitle, String... paramPrompts) {
+    FigureType(String title, String lineName, String firstPrompt) {
+        this(title, lineName, firstPrompt, "");
+    }
+
+    FigureType(String title, String lineName, String firstPrompt, String secondPrompt) {
         this.title = title;
         this.lineName = lineName;
-        this.actionTitle = actionTitle;
-        this.paramPrompts = paramPrompts;
+        this.firstPrompt = firstPrompt;
+        this.secondPrompt = secondPrompt;
     }
 
     public String getTitle() {
@@ -42,11 +29,11 @@ public enum FigureType {
         return lineName;
     }
 
-    public String getActionTitle() {
-        return actionTitle;
+    public String getFirstPrompt() {
+        return firstPrompt;
     }
 
-    public String[] getParamPrompts() {
-        return paramPrompts.clone();
+    public String getSecondPrompt() {
+        return secondPrompt;
     }
 }

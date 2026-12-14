@@ -45,11 +45,6 @@ public class RightTriangle extends Figure {
     }
 
     @Override
-    public double calculateMainLine() {
-        return calculateHypotenuse();
-    }
-
-    @Override
     public double calculateArea() {
         return (a * b) / 2.0;
     }

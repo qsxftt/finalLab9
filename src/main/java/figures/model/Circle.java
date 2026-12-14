@@ -33,11 +33,6 @@ public class Circle extends Figure {
     }
 
     @Override
-    public double calculateMainLine() {
-        return calculateCircumference();
-    }
-
-    @Override
     public double calculateArea() {
         return Math.PI * radius * radius;
     }

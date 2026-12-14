@@ -12,9 +12,12 @@ public record CalculationResult(
     }
 
     public String formatResult() {
-        return type.getActionTitle()
-                + " (" + type.getTitle() + ", цвет: " + color + "): "
-                + type.getLineName() + " = " + mainLine
-                + ", площадь = " + area;
+        String actionText = switch (type) {
+            case TRIANGLE -> "Расчёт гипотенузы";
+            case RECTANGLE -> "Расчёт диагонали";
+            case CIRCLE -> "Расчёт длины окружности";
+        };
+        return actionText + " (" + type.getTitle() + ", цвет: " + color + "): "
+                + type.getLineName() + " = " + mainLine + ", площадь = " + area;
     }
 }
